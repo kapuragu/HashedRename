@@ -62,6 +62,8 @@ namespace HashedRename
             {
                 var hash = Utility.Hashing.PathCode64Str(line);
                 qarDictionary.TryAdd(hash, line);
+                var gzHash = Utility.Hashing.StrCode(line).ToString("x");
+                qarDictionary.TryAdd(gzHash, line);
             });
 
             if (qarDictionary.Count == 0)

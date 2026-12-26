@@ -336,6 +336,11 @@ namespace Utility
                 {
                     HashNameDictionary.Add(hash, line);
                 }
+                ulong gzhash = StrCode(line,false);
+                if (HashNameDictionary.ContainsKey(gzhash) == false)
+                {
+                    HashNameDictionary.Add(gzhash, line);
+                }
             }
         }
 
