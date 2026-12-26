@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Utility;
 
 namespace HashedRename
 {
@@ -114,6 +114,11 @@ namespace HashedRename
                 try
                 {
                     UInt64 uHash = UInt64.Parse(name, System.Globalization.NumberStyles.HexNumber);
+                    UInt64 uHashClamped = uHash & 0x3FFFFFFFFFFFF;
+                    name = uHashClamped.ToString("x");
+                    string ext = Hashing.GetExtension(uHash);
+                    if (!string.IsNullOrEmpty(ext))
+                        extension = "."+ext;
                 }
                 catch
                 {

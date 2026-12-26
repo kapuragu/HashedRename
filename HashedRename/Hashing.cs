@@ -167,7 +167,8 @@ namespace Utility
             "vo.evf",
             "vpc",
             "wem",
-            "xml"
+            "xml",
+            "png",//ps3
         };
 
         private static readonly Dictionary<ulong, string> ExtensionsMap = FileExtensions.ToDictionary(HashFileExtension);
@@ -260,6 +261,13 @@ namespace Utility
             ulong hash = HashFileName(hashablePart);
             hash = (typeId << 51) | hash;
             return hash;
+        }
+
+        public static string GetExtension(ulong hash)
+        {
+            string extension;
+            ExtensionsMap.TryGetValue(hash>>51 & 0x1FFF, out extension);
+            return extension;
         }
 
         internal static string NormalizeFilePath(string filePath)
