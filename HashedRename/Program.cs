@@ -90,20 +90,19 @@ namespace HashedRename
             foreach (string filePath in fileList)
             {
                 string basePath = Path.GetDirectoryName(filePath);
-                string hashablePart;
+                string fileName = Path.GetFileName(filePath);
                 string extension;
-                int extensionIndex = filePath.IndexOf(".", StringComparison.Ordinal);
+                int extensionIndex = fileName.IndexOf(".", StringComparison.Ordinal);
                 if (extensionIndex == -1)
                 {
-                    hashablePart = filePath;
                     extension = "";
                 }
                 else
                 {
-                    hashablePart = filePath.Substring(0, extensionIndex);
-                    extension = filePath.Substring(extensionIndex, filePath.Length - extensionIndex);
+                    fileName = fileName.Substring(0, extensionIndex);
+                    extension = fileName.Substring(extensionIndex, fileName.Length - extensionIndex);
                 }
-                string name = Path.GetFileNameWithoutExtension(hashablePart);
+                string name = Path.GetFileNameWithoutExtension(fileName);
                 Console.WriteLine(name);
 
                 bool isFile = File.Exists(filePath);
