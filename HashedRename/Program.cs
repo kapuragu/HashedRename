@@ -91,19 +91,20 @@ namespace HashedRename
             {
                 string basePath = Path.GetDirectoryName(filePath);
                 string fileName = Path.GetFileName(filePath);
+                string fileNameNoExt;
                 string extension;
                 int extensionIndex = fileName.IndexOf(".", StringComparison.Ordinal);
                 if (extensionIndex == -1)
                 {
+                    fileNameNoExt = fileName;
                     extension = "";
                 }
                 else
                 {
-                    fileName = fileName.Substring(0, extensionIndex);
+                    fileNameNoExt = fileName.Substring(0, extensionIndex);
                     extension = fileName.Substring(extensionIndex, fileName.Length - extensionIndex);
                 }
-                string name = Path.GetFileNameWithoutExtension(fileName);
-                Console.WriteLine(name);
+                string name = Path.GetFileNameWithoutExtension(fileNameNoExt);
 
                 bool isFile = File.Exists(filePath);
 
@@ -128,7 +129,6 @@ namespace HashedRename
                 try
                 {
                     UInt64 uHash = UInt64.Parse(name, System.Globalization.NumberStyles.HexNumber);
-                    Console.WriteLine(extension);
                     UInt64 uHashClamped = uHash & 0x3FFFFFFFFFFFF;
                     name = uHashClamped.ToString("x");
                     string ext = Hashing.GetExtension(uHash);
