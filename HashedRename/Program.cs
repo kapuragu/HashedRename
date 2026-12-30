@@ -90,8 +90,21 @@ namespace HashedRename
             foreach (string filePath in fileList)
             {
                 string basePath = Path.GetDirectoryName(filePath);
-                string extension = Path.GetExtension(filePath);
-                string name = Path.GetFileNameWithoutExtension(filePath);
+                string hashablePart;
+                string extension;
+                int extensionIndex = filePath.IndexOf(".", StringComparison.Ordinal);
+                if (extensionIndex == -1)
+                {
+                    hashablePart = filePath;
+                    extension = "";
+                }
+                else
+                {
+                    hashablePart = filePath.Substring(0, extensionIndex);
+                    extension = filePath.Substring(extensionIndex, filePath.Length - extensionIndex);
+                }
+                string name = Path.GetFileNameWithoutExtension(hashablePart);
+                Console.WriteLine(name);
 
                 bool isFile = File.Exists(filePath);
 
@@ -116,6 +129,7 @@ namespace HashedRename
                 try
                 {
                     UInt64 uHash = UInt64.Parse(name, System.Globalization.NumberStyles.HexNumber);
+                    Console.WriteLine(extension);
                     UInt64 uHashClamped = uHash & 0x3FFFFFFFFFFFF;
                     name = uHashClamped.ToString("x");
                     string ext = Hashing.GetExtension(uHash);
@@ -126,6 +140,7 @@ namespace HashedRename
                 {
                     continue;
                 };
+                
 
                 string unHashed = null;
                 if (!qarDictionary.TryGetValue(name, out unHashed))
